@@ -357,12 +357,12 @@ const Dashboard: React.FC<Props> = ({ goal, onUpdateGoal, onAnalysisComplete, ad
               <div className="p-0">
                   <div className="grid grid-cols-3 divide-x divide-slate-700 border-b border-slate-700 bg-slate-800/50">
                       <div className="p-4 text-center">
-                          <p className="text-xs text-slate-500 uppercase flex items-center justify-center gap-1"><Timer className="w-3 h-3"/> Entry Time</p>
-                          <p className={`text-lg font-bold mt-1 ${currentSignal.direction === 'WAIT' ? 'text-yellow-400' : 'text-white'}`}>{currentSignal.entryTime}</p>
+                          <p className="text-xs text-slate-500 uppercase flex items-center justify-center gap-1"><Timer className="w-3 h-3"/> Entry Trigger</p>
+                          <p className={`text-sm md:text-lg font-bold mt-1 ${currentSignal.direction === 'WAIT' ? 'text-yellow-400' : 'text-white'}`}>{currentSignal.entryTime}</p>
                       </div>
                       <div className="p-4 text-center">
                           <p className="text-xs text-slate-500 uppercase flex items-center justify-center gap-1"><Clock className="w-3 h-3"/> Expiry</p>
-                          <p className="text-lg font-bold text-white mt-1">{currentSignal.expiry}</p>
+                          <p className="text-sm md:text-lg font-bold text-white mt-1">{currentSignal.expiry}</p>
                       </div>
                       <div className="p-4 text-center bg-slate-700/20">
                           <p className="text-xs text-slate-500 uppercase">Invest</p>

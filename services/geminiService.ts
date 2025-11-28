@@ -70,18 +70,25 @@ export const analyzeCharts = async (
     - CONDITION: ${marketCondition}
 
     ANALYSIS RULES:
-    1. **TIMING**: 
-       - If the chart time is detected, output it in "detectedTime".
-       - "entryTime" must be actionable relative to the User's System Time (e.g., "Immediate" or "At 14:32 candle close").
-    2. **STRATEGY**:
+    1. **ENTRY TRIGGER**: 
+       - If "Immediate", implies the setup is valid NOW.
+       - If "Wait", specify the EXACT trigger (e.g., "Wait for current 2m candle to close RED").
+    2. **EXPIRY LOGIC (CRITICAL)**:
+       - Expiry must be calculated **RELATIVE TO THE ENTRY TIME**.
+       - If Entry is "Immediate", Expiry is standard (e.g., "2 min").
+       - If Entry is "Wait for Close", Expiry applies **AFTER** the close.
+       - *Example*: "Entry: Wait for Close", "Expiry: 2 min (Start AFTER close)".
+    3. **STRATEGY**:
        - Trend Following: Look for SMC (Structure Breaks) + EMA bounce.
        - Reversal: Look for Bollinger Band blast + RSI divergence.
-    3. **DECISION**: 
+    4. **DECISION**: 
        - If market is choppy or timestamp is >5 mins old (and not explained by timezone), output "WAIT".
        - If CONFIDENCE < 85%, output "WAIT".
-    4. **OUTPUT FORMAT**:
-       - Reasoning: Max 25 words. Direct and technical.
-       - Confirmation Advice: A visual trigger to watch for in the next 30-60 seconds.
+
+    OUTPUT FORMAT RULES:
+    - reasoning: Max 25 words. Direct technical facts.
+    - confirmationAdvice: A specific visual check. (e.g. "Ensure next candle breaks low of previous").
+    - expiry: Clear duration (e.g., "5 min (End of Candle)" or "2 min Turbo").
 
     OUTPUT JSON:
     {
